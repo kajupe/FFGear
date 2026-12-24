@@ -39,6 +39,11 @@ https://raw.githubusercontent.com/ShinoMythmaker/FFXIV-Blender-Plugins/refs/head
 This adds a repository with a bunch of other Blender addons like [Meddle Tools](https://github.com/PassiveModding/MeddleTools) and [AetherBlend](https://github.com/ShinoMythmaker/Aetherblend) which I both highly recommend. You can see the full list of (entirely optional) addons [here](https://github.com/ShinoMythmaker/FFXIV-Blender-Plugins).<br>
 If you're not sure which method to use, I recommend the new fancy one.
 
+If you want a repo link for *just* FFGear, it's this:
+```
+https://raw.githubusercontent.com/kajupe/FFGear/refs/heads/main/repo.json
+```
+
 &nbsp;
 
 ## Usage
@@ -48,7 +53,8 @@ Each material now has an **FFGear** tab, in which you'll see a "Setup" area and 
 
 **If your character has been exported with Meddle:**\
 Import it and select all the relevant objects, then press the "Automatic Meddle Setup" button, then select the cache folder in your meddle export.\
-This should automatically set up shaders for all selected gear.
+This should automatically set up shaders for all selected gear.\
+*Note: If you're importing your character with [AetherBlend](https://github.com/ShinoMythmaker/Aetherblend), there's an option for using FFGear, and it's on by default!*
 
 **If you want to do it the more manual way:**\
 Start by selecting each required file (mtrl and textures) in the Setup area. Then create a material with the button labeled "Create This Material". Shift-clicking will do this across multiple selected objects.

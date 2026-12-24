@@ -1,6 +1,7 @@
+import bpy
+import addon_utils
 import string
 import requests
-import addon_utils
 import os
 import logging
 from typing import Tuple
@@ -159,4 +160,20 @@ def safe_filepath(filepath:str) -> str:
     if len(filepath) > 260 and os.name == 'nt':
         filepath = '\\\\?\\' + os.path.abspath(filepath)
 
-    return filepath
+    return bpy.path.native_pathsep(filepath)
+
+
+def join_paths_natively(base_dir:str, relative_path:str) -> str:
+    """Joins two path strings, and runs bpy.path.native_pathsep on them to make them match the user's OS
+
+    Args:
+        base_dir (str): The base directory, like a cache folder
+        relative_path (str): Where to go from there, like into textures/skin... or whatever
+
+    Returns:
+        str: The joined path as a string
+    """
+    return os.path.join(
+        bpy.path.native_pathsep(base_dir),
+        bpy.path.native_pathsep(relative_path)
+    )

@@ -365,22 +365,22 @@ def get_textures_from_meddle_data(cache_dir, material):
         tuple: (diffuse_tex_path, id_tex_path, mask_tex_path, norm_tex_path) as strings or None
     """
     try:
-        diffuse_tex_path = os.path.join(cache_dir, material["g_SamplerDiffuse_PngCachePath"])
+        diffuse_tex_path = helpers.join_paths_natively(cache_dir, material["g_SamplerDiffuse_PngCachePath"])
     except:
         diffuse_tex_path = None
     
     try:
-        mask_tex_path = os.path.join(cache_dir, material["g_SamplerMask_PngCachePath"])
+        mask_tex_path = helpers.join_paths_natively(cache_dir, material["g_SamplerMask_PngCachePath"])
     except:
         mask_tex_path = None
     
     try:
-        norm_tex_path = os.path.join(cache_dir, material["g_SamplerNormal_PngCachePath"])
+        norm_tex_path = helpers.join_paths_natively(cache_dir, material["g_SamplerNormal_PngCachePath"])
     except:
         norm_tex_path = None
 
     try:
-        id_tex_path = os.path.join(cache_dir, material["g_SamplerIndex_PngCachePath"])
+        id_tex_path = helpers.join_paths_natively(cache_dir, material["g_SamplerIndex_PngCachePath"])
     except:
         id_tex_path = None
     
@@ -1347,8 +1347,11 @@ def setup_image_node(nodes, filepath:str|bpy.types.Image, label:str, direct_img_
     """
 
     def _find_image_with_matching_path(path:str) -> bpy.types.Image|None:
+        def _normalize(p):
+            return bpy.path.abspath(bpy.path.native_pathsep(p))
+        
         for image_data in bpy.data.images:
-            if image_data.filepath == path:
+            if image_data.filepath and _normalize(image_data.filepath) == _normalize(path):
                 return image_data
         return None
 
@@ -2170,12 +2173,13 @@ class FFGearFetchMtrlTextures(Operator):
         mtrl_filepath = bpy.path.abspath(context.material.ffgear.mtrl_filepath)
         mtrl_directory = Path(mtrl_filepath).parent
         # Check if any part of the path is "cache", we likely want to use that if that's the case
-        if "\\cache\\" in mtrl_filepath:
-            index = mtrl_filepath.find("\\cache\\")
-            chache_dir = mtrl_filepath[:index + len("\\cache\\")]
+        system_cache_string = f"{os.sep}cache{os.sep}"
+        if system_cache_string in mtrl_filepath:
+            index = mtrl_filepath.find(system_cache_string)
+            chache_dir = mtrl_filepath[:index + len(system_cache_string)]
             logger.debug(f"Cache directory: {chache_dir}")
         else:
-            logger.debug(f'Tried auto-detecting a path to check for textures in but couldn\'t find one with "\\cache\\".')
+            logger.debug(f'Tried auto-detecting a path to check for textures in but couldn\'t find one with "{system_cache_string}".')
         
         try:
             # Read MTRL data
@@ -2315,9 +2319,10 @@ class FFGearFetchMeddleTextures(Operator):
                         if path_to_check != None and not found_path: # If we already found one, skip. And it has to be a valid path.
                             found_path = path_to_check
                     if found_path:
-                        if "\\cache\\" in found_path:
-                            index = found_path.find("\\cache\\")
-                            self.directory = found_path[:index + len("\\cache\\")]
+                        system_cache_string = f"{os.sep}cache{os.sep}"
+                        if system_cache_string in found_path:
+                            index = found_path.find(system_cache_string)
+                            self.directory = found_path[:index + len(system_cache_string)]
                 except Exception as e:
                     logger.warning(f"Could not calculate meddle cache path from existing paths: {e}")
 
@@ -2459,7 +2464,7 @@ class FFGearMeddleSetup(Operator):
 
         # Find MTRL file
         try:
-            mtrl_path = os.path.join(self.directory, material["MtrlCachePath"]) # Primary method of getting the mtrl file
+            mtrl_path = helpers.join_paths_natively(self.directory, material["MtrlCachePath"]) # Primary method of getting the mtrl file
         except KeyError: # Key didn't exist, it's likely an old meddle export
             logger.warning("MTRL file not found in material properties, searching using old method.")
             mtrl_path = self.find_mtrl_file(self.directory, material.name) # This old method often doesn't find modded .mtrl files, but that's because they literally just don't exist in old exports it seems.

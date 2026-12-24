@@ -7,7 +7,7 @@
       "id": "FFGear",
       "name": "FFGear",
       "tagline": "Handles material creation for FFXIV gear",
-      "version": "1.3.3",
+      "version": "1.3.4",
       "type": "add-on",
       "maintainer": "Kaj <kaj.blue>",
       "license": [
@@ -23,9 +23,9 @@
       "tags": [
         "Material"
       ],
-      "archive_url": "https://github.com/kajupe/FFGear/releases/download/1.3.3/FFGear-1.3.3.zip",
-      "archive_size": 1800429,
-      "archive_hash": "sha256:489bea3051479ee69d3fe0a95ebc1aaf57a347960891cddd6699a44f4d7cd20f"
+      "archive_url": "https://github.com/kajupe/FFGear/releases/download/1.3.4/FFGear-1.3.4.zip",
+      "archive_size": 1805203,
+      "archive_hash": "sha256:939c093fe8a664a22f6aa763b823fb4ba35e376e407cbe74dd771fc44f8d16b8"
     }
   ]
 }
